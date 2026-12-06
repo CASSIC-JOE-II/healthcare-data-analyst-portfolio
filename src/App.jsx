@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import heroImage from "./assets/WhatsApp Image 2026-12-04 at 10.05.25 PM.jpeg";
 
 const emailAddress = "tcjoseph910@gmail.com";
 const githubUrl = "https://github.com/CASSIC-JOE-II";
@@ -79,6 +80,28 @@ export default function App() {
     }
 
     document.documentElement.classList.add("js");
+    const heroArt = document.querySelector(".hero-art");
+    let pageWasHidden = document.visibilityState === "hidden";
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        pageWasHidden = true;
+        return;
+      }
+
+      if (!pageWasHidden) return;
+      pageWasHidden = false;
+
+      if (!heroArt || !heroArt.classList.contains("is-visible")) return;
+
+      const bounds = heroArt.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+
+      heroArt.classList.add("is-zoom-restarting");
+      void heroArt.offsetWidth;
+      heroArt.classList.remove("is-zoom-restarting");
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
         entries.forEach((entry) => {
@@ -95,6 +118,7 @@ export default function App() {
 
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       document.documentElement.classList.remove("js");
     };
   }, []);
@@ -175,15 +199,9 @@ export default function App() {
           <div
             className="hero-art reveal"
             role="img"
-            aria-label="Decorative TJ monogram illustration"
+            aria-label="Portrait of Tochukwu Joseph Ugwu"
           >
-            <div className="monogram" aria-hidden="true">
-              TJ
-            </div>
-            <div className="art-label" aria-hidden="true">
-              <span>Insight through data</span>
-              <span>01 / 01</span>
-            </div>
+            <img src={heroImage} alt="" />
           </div>
         </section>
 
@@ -306,17 +324,55 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="wrap footer reveal">
-        <span>© Tochukwu Joseph Ugwu</span>
-        <div className="footer-links">
-          <a href={`mailto:${emailAddress}`}>Email</a>
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+      <footer className="footer reveal">
+        <div className="wrap footer-meta">
+          <span>© Tochukwu Joseph Ugwu</span>
+          <div className="footer-links">
+            <a href={`mailto:${emailAddress}`}>Email</a>
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div className="footer-wordmark" role="img" aria-label="Portfolio">
+          <svg viewBox="0 0 1200 190" aria-hidden="true">
+            <defs>
+              <clipPath id="portfolio-letters" clipPathUnits="userSpaceOnUse">
+                <text x="600" y="150" textAnchor="middle" textLength="1140" lengthAdjust="spacingAndGlyphs">
+                  PORTFOLIO
+                </text>
+              </clipPath>
+              <linearGradient id="portfolio-water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#78a98a" />
+                <stop offset="24%" stopColor="#5b8665" />
+                <stop offset="62%" stopColor="#2f684d" />
+                <stop offset="100%" stopColor="#214e39" />
+              </linearGradient>
+            </defs>
+
+            <text className="portfolio-letter-base" x="600" y="150" textAnchor="middle" textLength="1140" lengthAdjust="spacingAndGlyphs">
+              PORTFOLIO
+            </text>
+
+            <g className="portfolio-water-rise">
+              <rect x="0" y="0" width="1200" height="190" fill="#fff" opacity="0" />
+              <g clipPath="url(#portfolio-letters)">
+                <path
+                  className="portfolio-wave"
+                  d="M-600 84 C-525 68 -375 68 -300 84 C-225 100 -75 100 0 84 C75 68 225 68 300 84 C375 100 525 100 600 84 C675 68 825 68 900 84 C975 100 1125 100 1200 84 C1275 68 1425 68 1500 84 C1575 100 1725 100 1800 84 L1800 190 L-600 190 Z"
+                />
+              </g>
+            </g>
+
+            <text className="portfolio-outline" x="600" y="150" textAnchor="middle" textLength="1140" lengthAdjust="spacingAndGlyphs">
+              PORTFOLIO
+            </text>
+          </svg>
         </div>
       </footer>
     </>
