@@ -5,7 +5,10 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: "home.html",
+      input: {
+        main: "index.html",
+        home: "home.html",
+      },
     },
   },
 });
